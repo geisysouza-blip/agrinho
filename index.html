@@ -1,0 +1,158 @@
+
+------------------------------
+## 1. Estrutura Estrutural (index.html)
+Este arquivo define o esqueleto e o conteúdo do site.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Interativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bem-vindo ao Meu Site</h1>
+        <button id="theme-toggle">Alternar Tema</button>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>HTML5</h2>
+            <p>Define a estrutura e o conteúdo semântico das páginas da web.</p>
+        </section>
+
+        <section class="card">
+            <h2>CSS3</h2>
+            <p>Controla o design, as cores, as fontes e todo o visual do site.</p>
+        </section>
+
+        <section class="card">
+            <h2>JavaScript</h2>
+            <p>Adiciona interatividade, lógica e funções dinâmicas ao sistema.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+------------------------------
+## 2. Estilização Visual (style.css)
+Este arquivo define as cores, fontes, o layout em grade dos cartões e as transições do tema escuro.
+
+/* Configurações Gerais */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --primary-color: #007bff;
+    --header-bg: #1e293b;
+    --header-text: #ffffff;
+}
+/* Cores para o Modo Escuro */
+.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --primary-color: #3700b3;
+    --header-bg: #000000;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+/* Cabeçalho */
+header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#theme-toggle {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+#theme-toggle:hover {
+    opacity: 0.9;
+}
+/* Conteúdo Principal */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+/* Cartões */
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #007bff;
+}
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+------------------------------
+## 3. Interatividade (script.js)
+Este arquivo escuta o clique do botão para alternar a classe do tema no corpo do site.
+
+// Captura os elementos do HTMLconst themeToggleBtn = document.getElementById('theme-toggle');const bodyElement = document.body;
+// Adiciona o evento de clique ao botão
+themeToggleBtn.addEventListener('click', () => {
+    // Altera a classe "dark-mode" no body
+    bodyElement.classList.toggle('dark-mode');
+    
+    // Altera o texto do botão de acordo com o modo ativo
+    if (bodyElement.classList.contains('dark-mode')) {
+        themeToggleBtn.textContent = 'Modo Claro';
+    } else {
+        themeToggleBtn.textContent = 'Modo Escuro';
+    }
+});
+
+------------------------------
+
+
